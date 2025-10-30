@@ -41,13 +41,13 @@ pub enum PublicKey {
     )]
     Ed25519(Ed25519),
 
-    /// Secp256k1 keys
+    /// Secp256k1eth keys
     #[cfg(feature = "secp256k1")]
     #[cfg_attr(docsrs, doc(cfg(feature = "secp256k1")))]
     #[serde(
-        rename = "tendermint/PubKeySecp256k1",
-        serialize_with = "serialize_secp256k1_base64",
-        deserialize_with = "deserialize_secp256k1_base64"
+        rename = "cometbft/PubKeySecp256k1eth",
+        serialize_with = "serialize_secp256k1eth_base64",
+        deserialize_with = "deserialize_secp256k1eth_base64"
     )]
     Secp256k1(Secp256k1),
 }
@@ -215,6 +215,7 @@ impl PublicKey {
             },
             #[cfg(feature = "secp256k1")]
             PublicKey::Secp256k1(ref pk) => {
+                //TODO
                 let mut key_bytes = vec![0xEB, 0x5A, 0xE9, 0x87, 0x21];
                 key_bytes.extend(pk.to_sec1_bytes().as_ref());
                 key_bytes
